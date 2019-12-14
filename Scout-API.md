@@ -36,6 +36,33 @@ The JWT contains the following payload:
 }
 ```
 
+# Pusher Authentication
+
+## Request
+
+The `$locationId` is the `id` from the *Get Locations* response.
+
+I'm still unsure what the `$socketId` is supposed to be exactly, but it seems to always match the following regular expression: `^([0-9]{6})\.([0-9]{6})$`
+
+```
+POST /auth/pusher
+
+Authorization: $jwt
+Content-Type: application/x-www-form-urlencoded
+
+channel_name=private-$locationId&socket_id=$socketId
+```
+
+## Response
+
+The `auth` value is used to authenticate with [Pusher](https://pusherapp.com/), their web sockets client.
+
+```json
+{
+    "auth": "…"
+}
+```
+
 # Get Locations
 
 The `$memberId` is the `id` from the JWT payload.
@@ -90,7 +117,7 @@ Authorization: $jwt
 
 ## Request
 
-The `$locationId` is from id from the *Get Locations* response.
+The `$locationId` is the `id` from the *Get Locations* response.
 
 ```
 GET /locations/$locationId/devices
