@@ -9,7 +9,7 @@ See https://github.com/KhaosT/HAP-NodeJS/blob/master/src/lib/gen/HomeKit.ts.
 |`door_panel`|`SENSOR`|`ContactSensor`, `TemperatureSensor`, `HumiditySensor`|
 |`smoke_alarm`|`SENSOR`|`SmokeSensor`|
 |`motion_sensor`|`SENSOR`|`MotionSensor`|
-|`water_sensor`|`SENSOR`|`LeakSensor`‡|
+|`water_sensor`|`SENSOR`|`LeakSensor`|
 |`glass_break`|`SENSOR`|`ContactSensor`‡|
 
 † Scout hubs are not represented as "devices" by the Scout API. Their state can be fetched via *Get Modes* and set via *Set Modes*.<br>
